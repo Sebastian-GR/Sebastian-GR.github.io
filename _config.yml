@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Sebastián Gómez"
+title                    : "Sebastián Gómez Roca"
 title_separator          : "-"
-name                     : &name "Sebastián Gómez"
-description              : &description "Becario y estudiando"
+name                     : &name "Sebastián Gómez Roca"
+description              : &description "PhD student in Economics at Boston University"
 url                      : https://Sebastian-GR.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "Sebastian-GR/Sebastian-GR.github.io"
@@ -80,14 +80,14 @@ analytics:
 
 # Site Author
 author:
-  name             : "Sebastián Gómez"
-  avatar           : "foto_youtube.jpeg"
-  bio              : "Economista, becario y estudiante"
-  location         : "Buenos Aires, Argentina"
+  name             : "Sebastián Gómez Roca"
+  avatar           : "sebastian-gomez-roca.jpg"
+  bio              : "PhD student in Economics at Boston University"
+  location         : "Boston, MA"
   employer         :
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : #"http://yourfullgooglescholarurl.com"
-  email            : "sj.gomezroca@gmail.com"
+  email            : "sebagr@bu.edu"
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -123,6 +123,19 @@ include:
   - _pages
   - files
 exclude:
+  - scripts
+  - _posts
+  - _drafts
+  - _portfolio
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - _pages/markdown.md
+  - _pages/portfolio.html
+  - _pages/archive-layout-with-content.md
+  - _pages/non-menu-page.md
+  - _pages/terms.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -255,7 +268,7 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: America/New_York # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins

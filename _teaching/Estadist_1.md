@@ -1,20 +1,6 @@
 ---
-title: "Estadística I"
+title: Statistics I
 collection: teaching
-type: "Curso de grado"
-permalink: /teaching/2014-spring-teaching-1
-venue: "Universidad de Buenos Aires, Facultad de Ciencias Económicas"
-date: 2020-01-01
-location: "Buenos Aires, Argentina"
+permalink: /teaching/statistics-i/
 ---
-
-Curso de Estadística I. Cátedra: Vietri. Actualmente ocupo el puesto de adjunto interino.
-
-<!-- Heading 1
-======
-
-Heading 2
-======
-
-Heading 3
-====== -->
+Lecturer, Universidad de Buenos Aires, 2020–2022.

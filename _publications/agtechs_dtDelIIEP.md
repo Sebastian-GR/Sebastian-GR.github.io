@@ -12,4 +12,4 @@ citation: 'Lachman, J., López, A., Tinghitella, G., & Gómez-Roca, S. (2021). &
 
 [Download paper here](http://www.iiep-baires.econ.uba.ar/uploads/publicaciones/526/archivos/2.pdf)
 
-Recommended citation: Lachman, J., López, A., Tinghitella, G., & Gómez-Roca, S. (2020). "Las Agtech en argentina: desarrollo reciente, situación actual y perspectivas." <i>DT - Instituto Interdisciplinario de Economía Política (IIEP-BAIRES)</i>.
+Recommended citation: Lachman, J., López, A., Tinghitella, G., & Gómez-Roca, S. (2021). "Las Agtech en argentina: desarrollo reciente, situación actual y perspectivas." <i>DT - Instituto Interdisciplinario de Economía Política (IIEP-BAIRES)</i>.
