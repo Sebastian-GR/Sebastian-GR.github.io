@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_
+Disallow: /tmp/
+Disallow: /scripts/
+Sitemap: https://sebastian-gr.github.io/sitemap.xml

@@ -1,5 +1,5 @@
 // Local browser review using the installed Edge browser; no npm dependencies.
-// First run scripts/preview.py and serve the repository on 127.0.0.1:8765.
+// Serve the repository directly on 127.0.0.1:8765. No build is required.
 import {spawn} from 'node:child_process';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -49,13 +49,13 @@ try {
     return result.result.value;
   };
   const paint = () => evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
-  const navigate = async url => {
+  const navigate = async (url, expectedUrl = url) => {
     await evaluate('window.__qaPreviousDocument = true');
     await command('Page.navigate', {url});
     let loaded = false;
     for (let attempt = 0; attempt < 100; attempt++) {
       try {
-        loaded = await evaluate(`location.href === ${JSON.stringify(url)} && !window.__qaPreviousDocument && document.readyState === 'complete' && !!document.querySelector('main')`);
+        loaded = await evaluate(`location.href === ${JSON.stringify(expectedUrl)} && !window.__qaPreviousDocument && document.readyState === 'complete' && !!document.querySelector('main')`);
       } catch { /* A context being replaced during navigation is expected. */ }
       if (loaded) break;
       await delay(50);
@@ -67,7 +67,7 @@ try {
   const report = [];
   for (const width of [1440, 768, 390, 320]) {
     await command('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: false});
-    await navigate('http://127.0.0.1:8765/tmp/preview/');
+    await navigate('http://127.0.0.1:8765/');
     const checks = await evaluate(`(async () => {
       await document.fonts.ready;
       const image = document.querySelector('.portrait img'); await image.decode();
@@ -92,16 +92,16 @@ try {
       clip: {x: 0, y: 0, width, height: await evaluate('document.documentElement.scrollHeight'), scale: 1}});
     await writeFile(resolve(out, `review-${width}.png`), Buffer.from(shot.data, 'base64'));
   }
-  for (const route of ['publications', 'teaching', 'cv']) {
-    const response = await fetch(`http://127.0.0.1:8765/tmp/preview/${route}/`);
+  for (const [route, destination] of [['publications', '/#research'], ['teaching', '/#teaching'], ['cv', '/cv/'], ['about', '/'], ['resume', '/cv/'], ['talks', '/#presentations'], ['publication/AAEP_ALF', '/#research'], ['teaching/statistics-i', '/#teaching']]) {
+    const response = await fetch(`http://127.0.0.1:8765/${route}/`);
     if (!response.ok) throw new Error(`${route}: ${response.status}`);
     await command('Emulation.setDeviceMetricsOverride', {width: 390, height: 1000, deviceScaleFactor: 1, mobile: false});
-    await navigate(`http://127.0.0.1:8765/tmp/preview/${route}/`);
+    await navigate(`http://127.0.0.1:8765/${route}/`, `http://127.0.0.1:8765${destination}`);
     const valid = await evaluate(`document.documentElement.scrollWidth <= innerWidth && document.title.includes('Sebastián Gómez Roca') && !document.body.innerText.includes('{{')`);
     if (!valid) throw new Error(`Layout failure: ${route}`);
     await paint();
     const shot = await command('Page.captureScreenshot', {format: 'png'});
-    await writeFile(resolve(out, `route-${route}.png`), Buffer.from(shot.data, 'base64'));
+    await writeFile(resolve(out, `route-${route.replaceAll('/', '-')}.png`), Buffer.from(shot.data, 'base64'));
   }
   await writeFile(resolve(out, 'browser-checks.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));

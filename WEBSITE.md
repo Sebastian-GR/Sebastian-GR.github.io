@@ -1,55 +1,69 @@
 # Personal website
 
-This repository remains a GitHub Pages / Jekyll website. The current design uses
-plain HTML and CSS, local assets, and system fonts. It needs no JavaScript or npm
-build for the visitor-facing pages.
+The website is plain HTML and CSS. GitHub Pages serves the committed files
+directly. There is no Jekyll, Ruby, npm, or Python build step.
 
-## Updating content
+The public address remains **https://sebastian-gr.github.io/**.
 
-- `_pages/about.md`: introduction, portrait, skills, and contact.
-- `_includes/research.html`: work in progress and publications.
-- `_includes/presentations.html`: presentations.
-- `_includes/experience.html`: employment and education.
-- `_includes/teaching.html`: teaching appointments.
-- `_layouts/modern.html`: shared navigation, metadata, and footer.
-- `assets/css/modern.css`: colors, typography, and responsive layouts.
+## Editing
+
+- `index.html`: biography, section headings, research, experience, teaching,
+  presentations, contact details, navigation, and footer.
+- `assets/css/modern.css`: typography, colors, spacing, and responsive layouts.
+- `cv/index.html`: the short CV download page.
 - `files/Sebastian_Gomez_Roca_CV.pdf`: downloadable CV.
-- `images/sebastian-gomez-roca.jpg`: supplied portrait, cropped through CSS.
+- `images/sebastian-gomez-roca.jpg`: portrait.
+- `404.html`: the missing-page screen.
 
-The research and teaching includes are shared by the homepage and their existing
-dedicated URLs. The CV page links to the PDF. Historical publication URLs remain
-available, and the teaching URL collision has been resolved.
+Edit the HTML directly and save. The files under `_includes`, `_pages`,
+`_layouts`, and the other old template directories are historical reference;
+they no longer generate or change the published site. Likewise, `Gemfile`,
+`_config.yml`, and the old theme build scripts are unused. They have been kept
+to preserve earlier material and do not need to be installed or maintained.
+
+The old `/publications/`, `/teaching/`, `/talks/`, `/about/`, `/resume`, and
+historical publication and teaching URLs have static redirect pages leading
+to the corresponding current content. These use HTML redirects and include
+ordinary fallback links; visitor-side JavaScript is unnecessary.
 
 ## Local preview
 
-For the real production build, install Ruby and Bundler, then run:
+From the repository folder:
 
 ```powershell
-bundle install
-bundle exec jekyll serve
-```
-
-When Ruby is unavailable, the HTML-only modern pages can be reviewed with:
-
-```powershell
-python scripts/preview.py
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8765/tmp/preview/`. This helper expands only the modern
-pages' template expressions; it does not replace a full Jekyll build or test
-Jekyll plugins, Markdown processing, sitemaps, and redirects.
+Open **http://127.0.0.1:8765/**. Leave the terminal running and refresh the
+browser after saving changes. Use Ctrl+F5 if CSS appears cached.
 
-With that server running, `node scripts/check-preview.mjs` uses the installed
-Windows Edge browser to check four viewport widths, image loading, overflow,
-navigation anchors, the publication disclosure, the email link, and CV access.
-Review screenshots and the report are saved in ignored `tmp/`.
+There is nothing to render or regenerate. The old `scripts/preview.py` command
+now only prints these instructions. The old `/tmp/preview/` is obsolete.
 
-## Deployment
+## Publishing
 
-Keep the repository's existing GitHub Pages deployment configuration. Changes
-must be committed and pushed before the public website changes. No new hosting
-provider, remote fonts, analytics, or third-party scripts are required by the
-modern layout.
+Commit and push the changed files to `master`, as before. Keep the existing
+GitHub Pages source set to the root of that branch. The empty `.nojekyll` file
+disables Jekyll so its legacy dependencies and collections cannot block
+deployment. Keep `.nojekyll` committed, even though it is empty.
+
+GitHub still runs a Pages deployment; its result is visible in the repository's
+Actions tab. Local edits do not change the public website until pushed and
+successfully deployed. No domain or hosting migration is needed.
+
+## Verification
+
+With the local server running:
+
+```powershell
+python scripts/check-static.py
+node scripts/check-preview.mjs
+```
+
+The first command checks public HTML files, assets, anchors, redirects, and
+the static-site marker. The second uses installed Windows Edge to inspect
+four viewport widths and test compatibility URLs, the portrait, disclosure
+controls, the email link, and CV access. Screenshots and the browser report
+are written to ignored `tmp/`.
 
 The original theme's license remains in `LICENSE`.
